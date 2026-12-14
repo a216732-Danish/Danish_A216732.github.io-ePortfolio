@@ -142,7 +142,7 @@ footer strong{color:#fff}
             <h3>Flaw 1: XXE Injection (CWE-611)</h3>
             <p>Disabled <code>DOCTYPE</code> declarations and external entities in <code>TaxXmlController</code> so malicious XML uploads cannot read local server files like <code>win.ini</code>.</p>
             <p class="reflect"><strong>Reflection</strong>Default Java XML parsers trust external entities out of the box. Explicitly disabling DTDs blocked the file disclosure attack immediately with an HTTP 400 error while keeping normal tax uploads working.</p>
-            <a class="btn" href="[YOUR_GITHUB_REPO_LINK]" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+            <a class="btn" href="https://github.com/a216732-Danish/gove-citizen-portal/blob/main/secure-app/src/main/java/com/gove/citizenportal/TaxXmlController.java" target="_blank" rel="noopener noreferrer">View on GitHub</a>
           </div>
         </article>
         <article class="card">
@@ -151,7 +151,7 @@ footer strong{color:#fff}
             <h3>Flaw 2: Path Traversal (CWE-22)</h3>
             <p>Enforced a strict filename allowlist, path normalization, and base-folder containment on <code>/download/document</code> to stop <code>../</code> directory escapes.</p>
             <p class="reflect"><strong>Reflection</strong>Concatenating user input directly into file paths allowed downloads of <code>pom.xml</code>. Combining regex validation with <code>normalize()</code> and <code>startsWith()</code> completely locked downloads inside the documents directory.</p>
-            <a class="btn" href="[YOUR_GITHUB_REPO_LINK]" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+            <a class="btn" href="https://github.com/a216732-Danish/gove-citizen-portal/blob/main/secure-app/src/main/java/com/gove/citizenportal/CitizenController.java" target="_blank" rel="noopener noreferrer">View on GitHub</a>
           </div>
         </article>
         <article class="card">
@@ -160,7 +160,7 @@ footer strong{color:#fff}
             <h3>Flaw 3: Blind SQL Injection (CWE-89)</h3>
             <p>Replaced string concatenation with parameterized <code>PreparedStatement</code> queries and a 12–13 digit National ID allowlist on <code>/verify/citizen-status</code>.</p>
             <p class="reflect"><strong>Reflection</strong>Even with database error messages hidden, <code>SLEEP(5000)</code> payloads caused a 5.03s response delay. Parameterized queries ensured input is treated strictly as data, cutting response time back to 0.01s.</p>
-            <a class="btn" href="[YOUR_GITHUB_REPO_LINK]" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+            <a class="btn" href="https://github.com/a216732-Danish/gove-citizen-portal/blob/main/secure-app/src/main/java/com/gove/citizenportal/CitizenController.java" target="_blank" rel="noopener noreferrer">View on GitHub</a>
           </div>
         </article>
         <article class="card">
@@ -169,7 +169,7 @@ footer strong{color:#fff}
             <h3>Flaw 4: Privilege Escalation (CWE-862)</h3>
             <p>Added server-side <code>HttpSession</code> authentication and <code>ADMIN</code> role checks on <code>/admin/dashboard/users/role-update</code> to prevent unauthorized role changes.</p>
             <p class="reflect"><strong>Reflection</strong>Without server-side role checks, any citizen could promote themselves to admin. Enforcing session verification returns HTTP 403 Forbidden for non-admin callers while allowing verified admins to manage roles safely.</p>
-            <a class="btn" href="[YOUR_GITHUB_REPO_LINK]" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+            <a class="btn" href="https://github.com/a216732-Danish/gove-citizen-portal/blob/main/secure-app/src/main/java/com/gove/citizenportal/AdminRoleController.java" target="_blank" rel="noopener noreferrer">View on GitHub</a>
           </div>
         </article>
         <article class="card">
@@ -178,7 +178,7 @@ footer strong{color:#fff}
             <h3>Flaw 5: Plaintext HTTP &amp; Sessions (CWE-319)</h3>
             <p>Enabled HTTPS/TLS on port 8443 with a PKCS12 keystore, hashed passwords using BCrypt, added HSTS headers, and hardened <code>JSESSIONID</code> cookie flags.</p>
             <p class="reflect"><strong>Reflection</strong>Running login over plain HTTP exposed credentials and session tokens on the network. Switching to TLS with <code>Secure</code>, <code>HttpOnly</code>, and <code>SameSite=Strict</code> cookies protects logins against sniffing and hijacking.</p>
-            <a class="btn" href="[YOUR_GITHUB_REPO_LINK]" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+            <a class="btn" href="https://github.com/a216732-Danish/gove-citizen-portal/blob/main/secure-app/src/main/resources/application.properties" target="_blank" rel="noopener noreferrer">View on GitHub</a>
           </div>
         </article>
         <article class="card">
@@ -187,7 +187,7 @@ footer strong{color:#fff}
             <h3>Flaw 6: Insecure PII Logging (CWE-532)</h3>
             <p>Updated <code>LoggerService</code> to mask National IDs (<code>********5555</code>), redact declared income (<code>[REDACTED]</code>), and strip newline characters to prevent log injection.</p>
             <p class="reflect"><strong>Reflection</strong>Writing raw tax details to disk creates privacy breaches if server logs are accessed. Redacting sensitive fields and sanitizing line breaks keeps audit logs useful without exposing personal citizen data.</p>
-            <a class="btn" href="[YOUR_GITHUB_REPO_LINK]" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+            <a class="btn" href="https://github.com/a216732-Danish/gove-citizen-portal/blob/main/secure-app/src/main/java/com/gove/citizenportal/LoggerService.java" target="_blank" rel="noopener noreferrer">View on GitHub</a>
           </div>
         </article>
       </div>
